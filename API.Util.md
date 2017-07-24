@@ -58,10 +58,10 @@ makeImage.fail(function() {
 ```
 
 #### Arguments
-- {String} format (jpg|png) - 
-- {Number} quality (.75) - 
-- {Number} sampling (2) - 
-- {String} output (canvas|base64) - 
+- {String} format (jpg|png) - 이미지 포맷
+- {Number} quality (.75) - jpg 이미지 퀄리티 0~1
+- {Number} sampling (2) - 리샘플링 횟수. 너무 높이면 속도가 급격하게 떨어지니 주의!
+- {String} output (canvas|base64) - 출력형식
 
 #### Methods
 
@@ -69,7 +69,7 @@ makeImage.fail(function() {
 블럭이 한개씩 처리가 끝났으면 한번씩 호출됩니다. 다음 표는 콜백으로 호출되는 함수의 인자값입니다.
 
 | Name | Type | Description |
-| ---- | ------- | ---- | ----------- |
+| ---- | ------- | ----------- |
 | total | `Number` | 이미지 목록 |
 | current | `Bumber` | 팔레트 표시유무 |
 | image | `HTMLElement` | 이미지 블럭 Canvas |
@@ -78,12 +78,12 @@ makeImage.fail(function() {
 모든 블럭의 처리가 끝났으면 호출됩니다.
 
 | Name | Type | Description |
-| ---- | ------- | ---- | ----------- |
-| src | `String|HTMLElement` | `output`인자값에서 `canvas`로 넣었으면 Canvas, `base64`로 넣었으면 base64 문자코드로 나옵니다.  |
+| ---- | ---- | ----------- |
+| src | `String\|HTMLElement` | `output`인자값에서 `canvas`로 넣었으면 Canvas, `base64`로 넣었으면 base64 문자코드로 나옵니다.  |
 
 ##### fail
 작업을 하다 오류가 나면 호출됩니다.
 
 | Name | Type | Description |
-| ---- | ------- | ---- | ----------- |
+| ---- | ---- | ----------- |
 | src | `String` | Error message  |
