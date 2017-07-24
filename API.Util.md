@@ -6,15 +6,15 @@
 
 사이드 패널을 열거나 닫습니다.
 
-#### Arguments
-- {Boolean} sw - 이 값을 이용해 열고 닫을 수 있지만 값이 없으면 토글링 됩니다.
-
 #### Usage
 ```
 this._ple.api.util.toggleSide(true); // open side
 this._ple.api.util.toggleSide(false); // close side
 this._ple.api.util.toggleSide(); // toggle side
 ```
+
+#### Arguments
+- {Boolean} sw - 이 값을 이용해 열고 닫을 수 있지만 값이 없으면 토글링 됩니다.
 
 
 ## export
@@ -30,14 +30,60 @@ this._ple.api.util.toggleSide(); // toggle side
 
 ## import
 
-모든 설정값을 가져옵니다.
+모든 설정값을 가져옵니다. 이전 섹션인 `export`에서 내보낸 값을 불러오기를 할 수 있습니다.
 
-...
+#### Arguments
+- {Object} value - 가져올 데이터 값
+- {Boolean} replace - value값으로 덮어씌울지에 대한 값
+
 
 ## makeImage
 
 이미지를 만듭니다.
 
+#### Usage
+```
+let makeImage = this._ple.api.util.makeImage('jpg', .75, 1, 'base64');
+makeImage.progress(function(total, current, image) {
+	console.log('PROGRESS', total, current);
+});
+makeImage.done(function(src) {
+	console.warn('DONE');
+	let output = document.getElementById('makeImageArea');
+	output.innerHTML = `<img src="${src}" alt="output image"/>`;
+});
+makeImage.fail(function() {
+	console.error('ERROR');
+});
 ```
 
-```
+#### Arguments
+- {String} format (jpg|png) - 
+- {Number} quality (.75) - 
+- {Number} sampling (2) - 
+- {String} output (canvas|base64) - 
+
+#### Methods
+
+##### progress
+블럭이 한개씩 처리가 끝났으면 한번씩 호출됩니다. 다음 표는 콜백으로 호출되는 함수의 인자값입니다.
+
+| Name | Type | Description |
+| ---- | ------- | ---- | ----------- |
+| total | `Number` | 이미지 목록 |
+| current | `Bumber` | 팔레트 표시유무 |
+| image | `HTMLElement` | 이미지 블럭 Canvas |
+
+##### done
+모든 블럭의 처리가 끝났으면 호출됩니다.
+
+| Name | Type | Description |
+| ---- | ------- | ---- | ----------- |
+| src | `String|HTMLElement` | `output`인자값에서 `canvas`로 넣었으면 Canvas, `base64`로 넣었으면 base64 문자코드로 나옵니다.  |
+
+##### fail
+작업을 하다 오류가 나면 호출됩니다.
+
+| Name | Type | Description |
+| ---- | ------- | ---- | ----------- |
+| src | `String` | Error message  |
