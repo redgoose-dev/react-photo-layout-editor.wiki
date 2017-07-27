@@ -1,6 +1,6 @@
 그 밖에 나머지 기능들을 사용하는 메서드들의 모음입니다.
 
-> [API](https://github.com/RedgooseDev/react-photo-layout-editor#api) 섹션에서 `this._ple` 이름으로 인스턴스 변수를 만들어 접근할 수 있다는걸 참고하세요.
+> [API](https://github.com/RedgooseDev/react-photo-layout-editor#api) 섹션에서 `ple` 이름으로 인스턴스 변수를 만들어 접근할 수 있다는걸 참고하세요.
 
 
 ## toggleSide
@@ -11,9 +11,9 @@
 
 ### Usage
 ```
-this._ple.api.util.toggleSide(true); // open side
-this._ple.api.util.toggleSide(false); // close side
-this._ple.api.util.toggleSide(); // toggle side
+ple.api.util.toggleSide(true); // open side
+ple.api.util.toggleSide(false); // close side
+ple.api.util.toggleSide(); // toggle side
 ```
 
 
@@ -49,7 +49,7 @@ this._ple.api.util.toggleSide(); // toggle side
 
 ### Usage
 ```
-let makeImage = this._ple.api.util.makeImage('jpg', .75, 1, 'base64');
+let makeImage = ple.api.util.makeImage('jpg', .75, 1, 'base64');
 makeImage.progress(function(total, current, image) {
 	console.log('PROGRESS', total, current);
 });

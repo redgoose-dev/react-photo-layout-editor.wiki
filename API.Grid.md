@@ -1,6 +1,6 @@
 그리드나 그에 관련된 설정에 관련된 기능들의 API입니다.
 
-> [API](https://github.com/RedgooseDev/react-photo-layout-editor#api) 섹션에서 `this._ple` 이름으로 인스턴스 변수를 만들어 접근할 수 있다는걸 참고하세요.
+> [API](https://github.com/RedgooseDev/react-photo-layout-editor#api) 섹션에서 `ple` 이름으로 인스턴스 변수를 만들어 접근할 수 있다는걸 참고하세요.
 
 
 ## getKeys
@@ -13,9 +13,9 @@ Get keys from grid.
 
 ### Usage
 ```
-let keys = this._ple.api.grid.getKeys('all');
-let keys = this._ple.api.grid.getKeys('selected');
-let keys = this._ple.api.grid.getKeys('value', [0,2,4,6,8]);
+let keys = ple.api.grid.getKeys('all');
+let keys = ple.api.grid.getKeys('selected');
+let keys = ple.api.grid.getKeys('value', [0,2,4,6,8]);
 ```
 
 
@@ -29,9 +29,9 @@ Get blocks from grid.
 
 ### Usage
 ```
-let blocks = this._ple.api.grid.getBlocks('all');
-let blocks = this._ple.api.grid.getBlocks('selected');
-let blocks = this._ple.api.grid.getBlocks('value', [0,2,4,6,8]);
+let blocks = ple.api.grid.getBlocks('all');
+let blocks = ple.api.grid.getBlocks('selected');
+let blocks = ple.api.grid.getBlocks('value', [0,2,4,6,8]);
 ```
 
 
@@ -47,7 +47,7 @@ let blocks = this._ple.api.grid.getBlocks('value', [0,2,4,6,8]);
 
 ### Usage
 ```
-this._ple.api.grid.shuffle({ w: 3, h: 3 });
+ple.api.grid.shuffle({ w: 3, h: 3 });
 ```
 
 
@@ -60,7 +60,7 @@ this._ple.api.grid.shuffle({ w: 3, h: 3 });
 
 ### Usage
 ```
-this._ple.api.grid.assignImages([
+ple.api.grid.assignImages([
 	'http://abc.com/image1.jpg',
 	'http://abc.com/image2.jpg',
 	'http://abc.com/image3.jpg'
@@ -77,7 +77,7 @@ this._ple.api.grid.assignImages([
 
 ### Usage
 ```
-this._ple.api.grid.assignImage(0, 'http://abc.com/image3.jpg');
+ple.api.grid.assignImage(0, 'http://abc.com/image3.jpg');
 ```
 
 
@@ -89,7 +89,7 @@ this._ple.api.grid.assignImage(0, 'http://abc.com/image3.jpg');
 
 ### Usage
 ```
-this._ple.api.grid.removeImages([0,1,2]);
+ple.api.grid.removeImages([0,1,2]);
 ```
 
 
@@ -105,7 +105,7 @@ Add blocks in grid.
 
 ### Usage
 ```
-this._ple.api.grid.add([{
+ple.api.grid.add([{
 	layout: { w: 1, h: 1 },
 	color: 'rgba(126,211,33,1)',
 	image: {
@@ -124,11 +124,11 @@ this._ple.api.grid.add([{
 * param {Object} blocks
 
 ```
-let blocks = this._ple.api.grid.getBlocks('selected');
+let blocks = ple.api.grid.getBlocks('selected');
 Object.keys(blocks).forEach((k) => {
 	blocks[k].color = 'rgba(126,211,33,1)';
 });
-this._ple.api.grid.update(blocks);
+ple.api.grid.update(blocks);
 ```
 
 
@@ -140,7 +140,7 @@ Remove blocks.
 
 ### Usage
 ```
-this._ple.api.grid.remove([0,1]);
+ple.api.grid.remove([0,1]);
 ```
 
 ## select
@@ -151,7 +151,7 @@ Select blocks.
 
 ### Usage
 ```
-this._ple.api.grid.select([0,2,3]);
+ple.api.grid.select([0,2,3]);
 ```
 
 
@@ -163,7 +163,7 @@ Unselect blocks.
 
 ### Usage
 ```
-this._ple.api.grid.unselect([2,3]);
+ple.api.grid.unselect([2,3]);
 ```
 
 
@@ -175,8 +175,8 @@ Select or unselect all blocks.
 
 ### Usage
 ```
-this._ple.api.grid.toggleSelectAll();
-this._ple.api.grid.toggleSelectAll(true);
+ple.api.grid.toggleSelectAll();
+ple.api.grid.toggleSelectAll(true);
 ```
 
 
@@ -188,7 +188,7 @@ Duplicate block.
 
 ### Usage
 ```
-this._ple.api.grid.duplicate([0,1,2]);
+ple.api.grid.duplicate([0,1,2]);
 ```
 
 
@@ -200,7 +200,7 @@ Get grid preference values.
 
 ### Usage
 ```
-let preference = this._ple.api.grid.getPreference();
+let preference = ple.api.grid.getPreference();
 ```
 
 
@@ -219,7 +219,7 @@ Attach grid preference values.
 
 ### Usage
 ```
-this._ple.api.grid.setPreference({
+ple.api.grid.setPreference({
 	width: 80,
 	column: 6,
 	innerMargin: 5,

@@ -1,7 +1,7 @@
 사이드 패널에서 사용되는 기능들의 API입니다.  
 사이드 패널은 grid에서 사용되는 이미지들을 보관해두는 장소라고 볼 수 있으며 이미지를 업로드하여 등록할 수 있는 장소입니다.
 
-> [API](https://github.com/RedgooseDev/react-photo-layout-editor#api) 섹션에서 `this._ple` 이름으로 인스턴스 변수를 만들어 접근할 수 있다는걸 참고하세요.
+> [API](https://github.com/RedgooseDev/react-photo-layout-editor#api) 섹션에서 `ple` 이름으로 인스턴스 변수를 만들어 접근할 수 있다는걸 참고하세요.
 
 
 ## getKeys
@@ -17,7 +17,7 @@
 
 ### Usage
 ```
-let keys = this._ple.api.side.getKeys('all');
+let keys = ple.api.side.getKeys('all');
 ```
 
 
@@ -30,7 +30,7 @@ let keys = this._ple.api.side.getKeys('all');
 
 ### Usage
 ```
-let items = this._ple.api.side.getItems([1,2,3]);
+let items = ple.api.side.getItems([1,2,3]);
 ```
 
 
@@ -55,7 +55,7 @@ let images = this._ple.api.side.getImages(keys);
 
 ### Usage
 ```
-this._ple.api.side.add([
+ple.api.side.add([
 	'http://abc.com/image1.jpg',
 	'http://abc.com/image2.jpg',
 	'http://abc.com/image3.jpg'
@@ -72,7 +72,7 @@ this._ple.api.side.add([
 
 ### Usage
 ```
-this._ple.api.side.selection([0,2,4], true);
+ple.api.side.selection([0,2,4], true);
 ```
 
 
@@ -84,7 +84,7 @@ this._ple.api.side.selection([0,2,4], true);
 
 ### Usage
 ```
-this._ple.api.side.select({
+ple.api.side.select({
 	0: { active: false },
 	1: { active: true },
 	2: { active: false },
@@ -101,7 +101,7 @@ this._ple.api.side.select({
 
 ### Usage
 ```
-this._ple.api.grid.toggleSelectAll();
+ple.api.grid.toggleSelectAll();
 ```
 
 
@@ -113,7 +113,7 @@ this._ple.api.grid.toggleSelectAll();
 
 ### Usage
 ```
-this._ple.api.grid.remove([1,2,3]);
+ple.api.grid.remove([1,2,3]);
 ```
 
 
@@ -123,7 +123,7 @@ this._ple.api.grid.remove([1,2,3]);
 
 ### Usage
 ```
-this._ple.api.side.clear();
+ple.api.side.clear();
 ```
 
 
@@ -172,5 +172,5 @@ this._ple.api.side.clear();
 
 ### Usage
 ```
-this._ple.api.side.attachToGrid([1,2,3]);
+ple.api.side.attachToGrid([1,2,3]);
 ```
