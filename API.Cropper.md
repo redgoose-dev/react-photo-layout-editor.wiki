@@ -17,7 +17,7 @@ this._ple.api.cropper.open(0);
 
 ## close
 
-`cropper` 컴포넌트를 닫고, 변경된 이미지를 `grid`로 보낸다.
+`cropper` 컴포넌트를 닫고, 변경된 이미지를 `grid`로 보냅니다.
 
 * @param {Number} key
 * @param {String} position
