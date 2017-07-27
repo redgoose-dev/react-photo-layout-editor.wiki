@@ -182,6 +182,46 @@ this._ple.api.grid.toggleSelectAll(true);
 
 ## duplicate
 
+Duplicate block.
+
+* param {Array} keys
+
+### Usage
+```
+this._ple.api.grid.duplicate([0,1,2]);
+```
+
+
 ## getPreference
 
+Get grid preference values.
+
+* return {Object}
+
+### Usage
+```
+let preference = this._ple.api.grid.getPreference();
+```
+
+
 ## setPreference
+
+Attach grid preference values.
+
+* param {Object} value
+  * {Number} value.width : block size(width). default `100`
+  * {Number} value.height : block size(height). default `100`
+  * {Number} column: block column. default `5`
+  * {Number} outerMargin: default `10`
+  * {Number} innerMargin: default `10`
+  * {Boolean} freeMode: free position mode. default `false`
+  * {String} bgColor: background group color. default `rgba(255,255,255,1)`
+
+### Usage
+```
+this._ple.api.grid.setPreference({
+	width: 80,
+	column: 6,
+	innerMargin: 5,
+});
+```
