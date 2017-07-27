@@ -43,7 +43,7 @@ let items = this._ple.api.side.getItems([1,2,3]);
 
 ### Usage
 ```
-let images = this._photoLayoutEditor.api.side.getImages(keys);
+let images = this._ple.api.side.getImages(keys);
 ```
 
 
@@ -137,7 +137,7 @@ this._ple.api.side.clear();
 ### Usage
 ```
 <input type="file" multiple={true} onChange={(e) => {
-	this._photoLayoutEditor.api.side.upload(value.target.files, {
+	this._ple.api.side.upload(value.target.files, {
 		// start upload
 		start: () => {
 			console.log('upload start');
