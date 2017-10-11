@@ -21,11 +21,12 @@ ple.api.util.toggleSide(); // toggle side
 
 모든 설정값을 내보냅니다.
 
-- @param {Boolean} type (side,grid,preference,all) : 설정값을 내보낼 부분
+- @param {String} type (side,grid,preference,all) : 설정값을 내보낼 부분
   - `side`: side
   - `grid`: grid
   - `preference`: grid preference
   - `all`: everyone
+- @param {Boolean} isInsertImage : 이미지를 포함할지 결정합니다.
 - @return {Object|Array} : `type`값에 따라 결과물이 달라집니다.
 
 
